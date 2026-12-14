@@ -1,0 +1,169 @@
+---
+import { getImage, Image } from 'astro:assets';
+import type { Photo } from '../lib/photos';
+
+interface Props {
+	photos: Photo[];
+}
+
+const { photos } = Astro.props;
+const items = await Promise.all(
+	photos.map(async (photo) => ({
+		...photo,
+		full: await getImage({ src: photo.image, width: Math.min(photo.image.width, 2000) }),
+	})),
+);
+---
+
+<ul class="photo-grid">
+	{
+		items.map((photo) => (
+			<li>
+				<a
+					href={photo.full.src}
+					data-lightbox
+					data-caption={photo.caption}
+					data-date={photo.date?.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}
+				>
+					<Image
+						src={photo.image}
+						widths={[300, 600]}
+						sizes="(max-width: 720px) 50vw, 300px"
+						alt={photo.caption || 'Photo'}
+						loading="lazy"
+					/>
+				</a>
+			</li>
+		))
+	}
+</ul>
+
+<dialog class="lightbox" aria-label="Photo viewer">
+	<button class="close" aria-label="Close">&times;</button>
+	<button class="prev" aria-label="Previous photo">&#8249;</button>
+	<figure>
+		<img alt="" />
+		<figcaption></figcaption>
+	</figure>
+	<button class="next" aria-label="Next photo">&#8250;</button>
+</dialog>
+
+<script>
+	const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]'));
+	const dialog = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+	if (dialog && links.length) {
+		const img = dialog.querySelector('img')!;
+		const caption = dialog.querySelector('figcaption')!;
+		let current = 0;
+		const show = (i: number) => {
+			current = (i + links.length) % links.length;
+			const link = links[current];
+			img.src = link.href;
+			img.alt = link.dataset.caption || 'Photo';
+			caption.textContent = [link.dataset.caption, link.dataset.date].filter(Boolean).join(' · ');
+		};
+		links.forEach((link, i) =>
+			link.addEventListener('click', (e) => {
+				e.preventDefault();
+				show(i);
+				dialog.showModal();
+			}),
+		);
+		dialog.querySelector('.close')!.addEventListener('click', () => dialog.close());
+		dialog.querySelector('.prev')!.addEventListener('click', () => show(current - 1));
+		dialog.querySelector('.next')!.addEventListener('click', () => show(current + 1));
+		dialog.addEventListener('click', (e) => {
+			if (e.target === dialog) dialog.close();
+		});
+		dialog.addEventListener('keydown', (e) => {
+			if (e.key === 'ArrowLeft') show(current - 1);
+			if (e.key === 'ArrowRight') show(current + 1);
+		});
+	}
+</script>
+
+<style>
+	.photo-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+		gap: 0.75rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.photo-grid a {
+		display: block;
+		aspect-ratio: 1;
+		overflow: hidden;
+		border-radius: 8px;
+	}
+	.photo-grid img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.2s ease;
+	}
+	.photo-grid a:hover img {
+		transform: scale(1.03);
+	}
+	@media (max-width: 720px) {
+		.photo-grid {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 0.5rem;
+		}
+	}
+	.lightbox {
+		width: 100vw;
+		height: 100vh;
+		max-width: 100vw;
+		max-height: 100vh;
+		margin: 0;
+		padding: 0;
+		border: none;
+		background: rgba(0, 0, 0, 0.92);
+		color: #fff;
+	}
+	.lightbox[open] {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.lightbox figure {
+		margin: 0;
+		text-align: center;
+	}
+	.lightbox img {
+		max-width: 90vw;
+		max-height: 85vh;
+		object-fit: contain;
+	}
+	.lightbox figcaption {
+		margin-top: 0.5rem;
+		font-size: 0.95rem;
+		opacity: 0.85;
+	}
+	.lightbox button {
+		position: absolute;
+		background: none;
+		border: none;
+		color: #fff;
+		font-size: 2.5rem;
+		line-height: 1;
+		cursor: pointer;
+		padding: 0.5rem 1rem;
+		opacity: 0.8;
+	}
+	.lightbox button:hover {
+		opacity: 1;
+	}
+	.lightbox .close {
+		top: 0.5rem;
+		right: 0.5rem;
+	}
+	.lightbox .prev {
+		left: 0.25rem;
+	}
+	.lightbox .next {
+		right: 0.25rem;
+	}
+</style>

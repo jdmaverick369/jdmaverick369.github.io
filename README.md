@@ -1,0 +1,57 @@
+# My personal site
+
+Built with [Astro](https://astro.build), published free on GitHub Pages at
+https://jdmaverick369.github.io.
+
+## Preview on your computer
+
+```
+npm run dev
+```
+
+Open http://localhost:4321. Pages update as you save files. Press Ctrl+C to stop.
+
+## Write a post
+
+Add a file to `src/content/blog/`, for example `my-trip.md`:
+
+```
+---
+title: 'My trip'
+description: 'One line about the post.'
+pubDate: '2026-12-20'
+heroImage: '../../photos/2026-12-20-the-view.jpg'   # optional
+---
+
+Write the post here in Markdown.
+
+![Describe the photo](../../photos/2026-12-20-the-view.jpg)
+```
+
+## Add photos
+
+Drop JPG, PNG or WebP files into `src/photos/`. Name them with the date first, for example
+`2026-12-20-the-view.jpg`: the date sets the order, and the rest becomes the caption ("The view").
+iPhone HEIC photos must be exported as JPEG first.
+
+**Privacy:** the repository is public, so the original photo files can be downloaded by anyone.
+`npm run dev`, `npm run build` and `npm run clean-photos` strip hidden location and camera data
+from every picture and shrink very large ones. A check before each commit blocks any photo that
+still has that data.
+
+## Publish
+
+Commit and push to the `main` branch. GitHub rebuilds and publishes the site in about a minute:
+
+```
+git add .
+git commit -m "New post"
+git push
+```
+
+## Make it yours
+
+- Name, description and GitHub link: `src/consts.ts`
+- Home page text: `src/pages/index.astro`
+- About page: `src/pages/about.astro`
+- Colors and fonts: `src/styles/global.css`

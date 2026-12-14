@@ -1,0 +1,30 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import { SITE_TITLE } from '../consts';
+import { getPhotos } from '../lib/photos';
+
+const photos = getPhotos();
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`Photos | ${SITE_TITLE}`} description="Photos" />
+		<style>
+			main {
+				width: 1080px;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Photos</h1>
+			{photos.length ? <PhotoGrid photos={photos} /> : <p>No photos yet.</p>}
+		</main>
+		<Footer />
+	</body>
+</html>
