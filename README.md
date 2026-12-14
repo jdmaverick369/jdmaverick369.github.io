@@ -53,5 +53,5 @@ git push
 
 - Name, description and GitHub link: `src/consts.ts`
 - Home page text: `src/pages/index.astro`
-- About page: `src/pages/about.astro`
+- About page: `src/pages/_about.astro` (hidden: the underscore keeps it off the site; rename it to `about.astro` and add the About link back in `src/components/Header.astro` to show it)
 - Colors and fonts: `src/styles/global.css`
