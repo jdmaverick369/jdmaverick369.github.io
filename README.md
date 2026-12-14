@@ -1,7 +1,7 @@
 # My personal site
 
 Built with [Astro](https://astro.build), published free on GitHub Pages at
-https://jdmaverick369.github.io.
+https://jacknguyen.xyz (domain registered at Cloudflare; DNS records there point to GitHub Pages).
 
 ## Preview on your computer
 
