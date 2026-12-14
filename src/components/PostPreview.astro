@@ -1,0 +1,53 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { excerpt } from '../lib/excerpt';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const href = `/blog/${post.id}/`;
+---
+
+<article class="post-preview">
+	<p class="date"><FormattedDate date={post.data.pubDate} /></p>
+	<h3><a href={href}>{post.data.title}</a></h3>
+	<p class="snippet">{excerpt(post.body)}</p>
+	<a class="more" href={href} aria-label={`Read “${post.data.title}”`}>Read more &rarr;</a>
+</article>
+
+<style>
+	.post-preview {
+		padding: 1.5em 0;
+		border-bottom: 1px solid rgb(var(--gray-light));
+	}
+	.post-preview:first-child {
+		padding-top: 0.5em;
+	}
+	.date {
+		margin: 0 0 0.25em 0;
+		color: rgb(var(--gray));
+		font-size: 0.9em;
+	}
+	h3 {
+		margin: 0 0 0.4em 0;
+		line-height: 1.2;
+	}
+	h3 a {
+		color: rgb(var(--black));
+		text-decoration: none;
+	}
+	h3 a:hover {
+		color: var(--accent);
+	}
+	.snippet {
+		margin: 0 0 0.6em 0;
+		color: rgb(var(--gray-dark));
+	}
+	.more {
+		font-weight: 700;
+		text-decoration: none;
+	}
+</style>
