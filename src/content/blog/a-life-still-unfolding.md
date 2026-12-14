@@ -3,6 +3,7 @@ title: 'A Life Still Unfolding'
 description: 'I am neither a finished product nor a man who has figured everything out. I am simply someone who continues to search.'
 pubDate: '2026-12-13'
 author: 'Jack Nguyen'
+editor: 'ChatGPT'
 ---
 
 I am 38 years old, and in many ways, I feel as though I am only beginning to understand life.

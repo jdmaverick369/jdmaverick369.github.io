@@ -8,7 +8,7 @@ import Header from '../components/Header.astro';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, heroImage, author } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, author, editor } = Astro.props;
 ---
 
 <html lang="en">
@@ -88,7 +88,11 @@ const { title, description, pubDate, updatedDate, heroImage, author } = Astro.pr
 							)}
 						</div>
 						<h1>{title}</h1>
-						{author && <p class="byline">By {author}</p>}
+						{(author || editor) && (
+							<p class="byline">
+								{[author && `Written by ${author}`, editor && `Edited by ${editor}`].filter(Boolean).join(" · ")}
+							</p>
+						)}
 						<hr />
 					</div>
 					<slot />
