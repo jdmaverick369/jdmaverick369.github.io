@@ -14,6 +14,9 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
+			heroAlt: z.string().optional(),
+			// How the photo is cropped for link previews (1200x630).
+			shareCrop: z.enum(['attention', 'entropy', 'centre', 'top', 'bottom']).optional(),
 			author: z.string().optional(),
 			editor: z.string().optional(),
 		}),

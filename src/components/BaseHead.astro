@@ -5,17 +5,26 @@ import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import FallbackImage from '../assets/social-share.jpg';
 import { SITE_TITLE } from '../consts';
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
 
 interface Props {
 	title: string;
 	description: string;
 	image?: ImageMetadata;
+	shareCrop?: 'attention' | 'entropy' | 'centre' | 'top' | 'bottom';
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = FallbackImage } = Astro.props;
+const { title, description, image, shareCrop = 'attention' } = Astro.props;
+
+// Link previews use a 1200x630 crop of the post's photo, or the default artwork.
+const share = image
+	? await getImage({ src: image, width: 1200, height: 630, fit: 'cover', position: shareCrop, format: 'jpg', quality: 80 })
+	: null;
+const shareImage = share
+	? { src: share.src, width: 1200, height: 630 }
+	: { src: FallbackImage.src, width: FallbackImage.width, height: FallbackImage.height };
 ---
 
 <!-- Global Metadata -->
@@ -47,12 +56,12 @@ const { title, description, image = FallbackImage } = Astro.props;
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image.src, Astro.url)} />
-<meta property="og:image:width" content={String(image.width)} />
-<meta property="og:image:height" content={String(image.height)} />
+<meta property="og:image" content={new URL(shareImage.src, Astro.url)} />
+<meta property="og:image:width" content={String(shareImage.width)} />
+<meta property="og:image:height" content={String(shareImage.height)} />
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={new URL(image.src, Astro.url)} />
+<meta name="twitter:image" content={new URL(shareImage.src, Astro.url)} />
