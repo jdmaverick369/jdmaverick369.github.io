@@ -4,8 +4,6 @@ description: 'Chloe has been by my side for over twenty years. At thirty-eight, 
 pubDate: '2026-12-15'
 author: 'Jack Nguyen'
 editor: 'ChatGPT'
-heroImage: '../../photos/A-good-dog.jpg'
-heroAlt: 'Chloe, a small white dog with tan markings, standing in the grass'
 ---
 
 My family came to America with very little. I was not born into wealth, nor did I grow up in a household that resembled the conventional image of a family.

@@ -4,9 +4,6 @@ description: 'I am neither a finished product nor a man who has figured everythi
 pubDate: '2026-12-13'
 author: 'Jack Nguyen'
 editor: 'ChatGPT'
-heroImage: '../../photos/Cath-lab-days.jpg'
-heroAlt: 'Jack in scrubs and a surgical cap, taking a selfie'
-shareCrop: 'centre'
 ---
 
 I am 38 years old, and in many ways, I feel as though I am only beginning to understand life.
