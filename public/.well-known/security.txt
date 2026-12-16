@@ -1,0 +1,5 @@
+# Found a security problem on this site? Please report it privately:
+Contact: https://github.com/jdmaverick369/jdmaverick369.github.io/security/advisories/new
+Expires: 2027-12-15T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://jacknguyen.xyz/.well-known/security.txt
