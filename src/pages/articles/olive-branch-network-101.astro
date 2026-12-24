@@ -84,7 +84,7 @@ footer{padding:30px 0 90px}#finish{margin:70px auto;max-width:680px}
 #holdings details{margin-top:16px;padding-bottom:0}
 #holdings .meta{margin:8px 0 18px}
 #holdings .meta button{background:none;color:inherit;border:0;text-decoration:underline;text-underline-offset:3px;font-size:inherit;padding:2px 0;margin:0 0 0 6px}
-#pool{display:block}#pool article{max-width:680px;margin:auto}
+#pool,#trust{display:block}#pool article,#trust article{max-width:680px;margin:auto}
 .intro-line{font-size:31px;line-height:1.15;letter-spacing:-.035em}
 .note,#protocol .note{font:15px/1.55 system-ui,sans-serif}
 input[type=range]{height:26px}
@@ -213,13 +213,7 @@ input[type=range]{height:26px}
 <p>If a nonprofit changes wallets, the Operator Safe can update its address and move its locked seed to the new wallet. Both actions require two signatures and a public 24-hour delay. The contract checks which wallet is registered to the nonprofit, but it doesn’t check how the stake originated. That means the same process could also move a supporter’s stake.<sup><a href="#seed-safeguard" aria-label="Read about the planned safeguard">*</a></sup></p>
 <p class="note" id="seed-safeguard">* In a future update, we aim to limit this process to verified nonprofit seed deposits so it can’t be used to move a supporter’s stake.</p>
 <details><summary>What else can change?</summary><p>The owner can append a future reward phase through the delay. The existing ten-year schedule would require a software upgrade to edit. The governance and Assembly contracts block their own upgrades during active cycles. Bugs, compromised signing keys and future changes remain risks.</p></details>
-</article><figure><small>Team allocation · 10% at launch</small><h3>When can the team claim its OBN?</h3>
-<p>We placed the team’s 100 million OBN in a separate contract. It locks the full amount for 120 days. The allocation then becomes available at a constant rate over the next 600 days.</p>
-<div class="row">First 120 days<b>0 OBN vested</b></div>
-<div class="row">After 420 days<b>50 million OBN vested</b></div>
-<div class="row">After 720 days<b>100 million OBN vested</b></div>
-<figcaption>Vested OBN is eligible to be claimed. The schedule alone doesn’t tell you how much the team has claimed or sold.</figcaption>
-</figure></section>
+</article></section>
 <div id="finish"><small>07 / Verifying Proof-of-Contribution</small><h2>What can you verify onchain?</h2>
 <p>The 100 OBN example was a simulation. Here’s a <a href="https://basescan.org/tx/0x27835c20a278e3289128f550e3601ed44b9a8ff756c8b68b191c1f659097c2e7">real claim on BaseScan</a>. All four transfers use the same OBN token.</p>
 <p>Look for four OBN transfers from the zero address, which indicates newly minted OBN. The staker received about 3.247 OBN, the nonprofit received 0.369 OBN and each annual fund received 0.0369 OBN. A transaction that settles several pools can show multiple sets of transfers.</p>
