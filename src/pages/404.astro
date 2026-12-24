@@ -1,0 +1,24 @@
+---
+// Shown by GitHub Pages for any address that does not exist.
+import { SITE_TITLE } from '../consts';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title={`Page not found | ${SITE_TITLE}`} description="This page does not exist.">
+	<p class="eyebrow">Error 404</p>
+	<h1 class="page-title">Page not found</h1>
+	<p class="note">
+		There is nothing at this address. Try the <a href="/">home page</a> or the
+		<a href="/blog">writing</a>.
+	</p>
+</Base>
+
+<style>
+	.page-title {
+		margin: 0.75rem 0 1.25rem;
+	}
+	.note {
+		font-family: var(--serif);
+		font-size: 1.2rem;
+	}
+</style>

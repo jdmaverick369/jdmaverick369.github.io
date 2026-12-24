@@ -1,141 +1,326 @@
 /*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
- */
+  Site-wide look: colors, type and the shared building blocks every page uses.
+  Change the colors in the two blocks below (light first, then dark).
+*/
 
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
-	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
+	color-scheme: light dark;
+
+	/* Light: warm paper and ink. */
+	--bg: #fbfaf7;
+	--surface: #f2efe8;
+	--ink: #181d28;
+	--text: #2b313d;
+	--muted: #666c7a;
+	--rule: #e3ded3;
+	--accent: #9a4f24;
+	--accent-soft: rgba(154, 79, 36, 0.4);
+
+	--serif: var(--font-newsreader), Georgia, 'Times New Roman', serif;
+	--sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+	/* Width of a reading column, width of a wide page, and the side margin. */
+	--col: 42rem;
+	--wide: 68rem;
+	--gutter: clamp(1.25rem, 5vw, 2.5rem);
 }
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		/* Dark: the navy and gold of the site icon. */
+		--bg: #14171f;
+		--surface: #1c212c;
+		--ink: #f3efe6;
+		--text: #d6d2c9;
+		--muted: #9aa1b0;
+		--rule: #2a303d;
+		--accent: #e2b07a;
+		--accent-soft: rgba(226, 176, 122, 0.45);
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
 body {
-	font-family: var(--font-atkinson);
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100dvh;
 	margin: 0;
-	padding: 0;
-	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
-	word-wrap: break-word;
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--sans);
+	font-size: 1rem;
+	line-height: 1.6;
 	overflow-wrap: break-word;
-	color: rgb(var(--gray-dark));
-	font-size: 20px;
-	line-height: 1.7;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
 }
+
+::selection {
+	background: var(--accent);
+	color: var(--bg);
+}
+
+/* Page frame */
+
+.container {
+	width: 100%;
+	max-width: calc(var(--col) + 2 * var(--gutter));
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+}
+body[data-width='wide'] .container {
+	max-width: calc(var(--wide) + 2 * var(--gutter));
+}
+
 main {
-	width: 720px;
-	max-width: calc(100% - 2em);
-	margin: auto;
-	padding: 3em 1em;
+	flex: 1;
+	padding-block: clamp(2.5rem, 7vw, 4.5rem) clamp(3.5rem, 9vw, 6rem);
 }
+
+/* Type */
+
 h1,
 h2,
 h3,
-h4,
-h5,
-h6 {
-	margin: 0 0 0.5rem 0;
-	color: rgb(var(--black));
-	line-height: 1.2;
-}
-h1 {
-	font-size: 3.052em;
-}
-h2 {
-	font-size: 2.441em;
-}
-h3 {
-	font-size: 1.953em;
-}
 h4 {
-	font-size: 1.563em;
+	margin: 0;
+	color: var(--ink);
+	font-family: var(--serif);
+	font-weight: 500;
+	line-height: 1.15;
+	letter-spacing: -0.015em;
+	text-wrap: balance;
 }
-h5 {
-	font-size: 1.25em;
+
+p {
+	margin: 0 0 1em;
 }
-strong,
-b {
-	font-weight: 700;
-}
+
 a {
-	color: var(--accent);
+	color: inherit;
+	text-decoration-line: underline;
+	text-decoration-color: var(--accent-soft);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+	transition:
+		color 0.15s ease,
+		text-decoration-color 0.15s ease;
 }
 a:hover {
 	color: var(--accent);
+	text-decoration-color: currentColor;
 }
-p {
-	margin-bottom: 1em;
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+	border-radius: 2px;
 }
-.prose p {
-	margin-bottom: 2em;
-}
-textarea {
-	width: 100%;
-	font-size: 16px;
-}
-input {
-	font-size: 16px;
-}
-table {
-	width: 100%;
-}
+
 img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 8px;
 }
-code {
-	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
+
+hr {
+	height: 0;
+	margin: 2.5rem 0;
+	border: none;
+	border-top: 1px solid var(--rule);
 }
-pre {
-	padding: 1.5em;
-	border-radius: 8px;
+
+/* Shared pieces */
+
+/* Large title at the top of a page. */
+.page-title {
+	font-size: clamp(2.25rem, 6vw, 3rem);
+	letter-spacing: -0.02em;
 }
-pre > code {
+
+/* Small capital label above a section. */
+.eyebrow {
+	margin: 0;
+	color: var(--muted);
+	font-family: var(--sans);
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+/* Dates, reading time and other small print. */
+.meta {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.875rem;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Small print made of several parts, with an even gap between them. */
+.meta-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 0.5em;
+}
+
+/* Plain text link with an arrow, for "see all" style links. */
+.more-link {
+	color: var(--muted);
+	font-size: 0.875rem;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.more-link:hover {
+	color: var(--accent);
+}
+
+/* Section heading row: label on the left, optional link on the right. */
+.section-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--rule);
+}
+
+.skip-link {
+	position: absolute;
+	top: 0.75rem;
+	left: 0.75rem;
+	z-index: 10;
+	padding: 0.5rem 0.9rem;
+	border-radius: 4px;
+	background: var(--ink);
+	color: var(--bg);
+	font-size: 0.875rem;
+	text-decoration: none;
+	transform: translateY(-300%);
+}
+.skip-link:focus {
+	transform: none;
+	color: var(--bg);
+}
+
+/* Long-form text: the body of a post. */
+
+.prose {
+	color: var(--text);
+	font-family: var(--serif);
+	font-size: 1.25rem;
+	line-height: 1.65;
+}
+.prose p {
+	margin: 0 0 0.85em;
+	text-wrap: pretty;
+}
+.prose h2 {
+	margin: 2.1em 0 0.55em;
+	font-size: 1.3em;
+}
+.prose h3 {
+	margin: 1.8em 0 0.5em;
+	font-size: 1.1em;
+	font-weight: 600;
+}
+.prose a {
+	color: var(--accent);
+}
+.prose strong,
+.prose b {
+	color: var(--ink);
+	font-weight: 600;
+}
+.prose ul,
+.prose ol {
+	margin: 0 0 0.85em;
+	padding-left: 1.3em;
+}
+.prose li {
+	margin-bottom: 0.3em;
+}
+.prose blockquote {
+	margin: 1.6em 0;
+	padding-left: 1.1em;
+	border-left: 2px solid var(--accent);
+	color: var(--ink);
+	font-style: italic;
+}
+.prose blockquote p:last-child {
+	margin-bottom: 0;
+}
+.prose img {
+	display: block;
+	margin: 1.8em auto;
+	border-radius: 4px;
+}
+.prose code {
+	padding: 0.1em 0.35em;
+	border-radius: 3px;
+	background: var(--surface);
+	font-size: 0.82em;
+}
+.prose pre {
+	margin: 1.6em 0;
+	padding: 1.1em 1.25em;
+	border-radius: 6px;
+	overflow-x: auto;
+	font-size: 0.8em;
+	line-height: 1.55;
+}
+.prose pre > code {
 	all: unset;
 }
-blockquote {
-	border-left: 4px solid var(--accent);
-	padding: 0 0 0 20px;
-	margin: 0;
-	font-size: 1.333em;
+.prose table {
+	width: 100%;
+	margin: 1.6em 0;
+	border-collapse: collapse;
+	font-family: var(--sans);
+	font-size: 0.8em;
 }
-hr {
-	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
+.prose th,
+.prose td {
+	padding: 0.55em 0.75em;
+	border-bottom: 1px solid var(--rule);
+	text-align: left;
 }
+
 @media (max-width: 720px) {
-	body {
-		font-size: 18px;
-	}
-	main {
-		padding: 1em;
+	.prose {
+		font-size: 1.125rem;
 	}
 }
 
 .sr-only {
-	border: 0;
-	padding: 0;
-	margin: 0;
 	position: absolute !important;
-	height: 1px;
 	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	border: 0;
 	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
-	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
 	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
 }

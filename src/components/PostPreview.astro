@@ -1,6 +1,7 @@
 ---
+// One post in a list: title, its one-line description, date and reading time.
 import type { CollectionEntry } from 'astro:content';
-import { excerpt } from '../lib/excerpt';
+import { readingMinutes } from '../lib/reading-time';
 import FormattedDate from './FormattedDate.astro';
 
 interface Props {
@@ -12,42 +13,41 @@ const href = `/blog/${post.id}/`;
 ---
 
 <article class="post-preview">
-	<p class="date"><FormattedDate date={post.data.pubDate} /></p>
 	<h3><a href={href}>{post.data.title}</a></h3>
-	<p class="snippet">{excerpt(post.body)}</p>
-	<a class="more" href={href} aria-label={`Read “${post.data.title}”`}>Read more &rarr;</a>
+	<p class="description">{post.data.description}</p>
+	<p class="meta meta-row">
+		<span><FormattedDate date={post.data.pubDate} /></span>
+		<span aria-hidden="true">&middot;</span>
+		<span>{readingMinutes(post.body)} min read</span>
+	</p>
 </article>
 
 <style>
 	.post-preview {
-		padding: 1.5em 0;
-		border-bottom: 1px solid rgb(var(--gray-light));
+		position: relative;
+		padding-block: 1.6rem;
 	}
-	.post-preview:first-child {
-		padding-top: 0.5em;
-	}
-	.date {
-		margin: 0 0 0.25em 0;
-		color: rgb(var(--gray));
-		font-size: 0.9em;
+	.post-preview + .post-preview {
+		border-top: 1px solid var(--rule);
 	}
 	h3 {
-		margin: 0 0 0.4em 0;
-		line-height: 1.2;
+		margin-bottom: 0.5rem;
+		font-size: clamp(1.5rem, 4.5vw, 1.8rem);
 	}
 	h3 a {
-		color: rgb(var(--black));
 		text-decoration: none;
 	}
-	h3 a:hover {
-		color: var(--accent);
+	/* The whole entry is one click target. */
+	h3 a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
 	}
-	.snippet {
-		margin: 0 0 0.6em 0;
-		color: rgb(var(--gray-dark));
-	}
-	.more {
-		font-weight: 700;
-		text-decoration: none;
+	.description {
+		margin: 0 0 0.75rem;
+		font-family: var(--serif);
+		font-size: 1.125rem;
+		line-height: 1.5;
+		text-wrap: pretty;
 	}
 </style>

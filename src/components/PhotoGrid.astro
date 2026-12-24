@@ -1,51 +1,67 @@
 ---
+// A gallery that keeps every photo's own shape: photos sit side by side in rows of
+// about the same height, and a click opens the large view.
 import { getImage, Image } from 'astro:assets';
 import type { Photo } from '../lib/photos';
 
 interface Props {
 	photos: Photo[];
+	/** Rough height of a row of photos on a computer screen, in pixels. */
+	rowHeight?: number;
+	/** Show each photo's caption under it. */
+	captions?: boolean;
 }
 
-const { photos } = Astro.props;
+const { photos, rowHeight = 320, captions = false } = Astro.props;
 const items = await Promise.all(
 	photos.map(async (photo) => ({
 		...photo,
+		ratio: (photo.image.width / photo.image.height).toFixed(4),
 		full: await getImage({ src: photo.image, width: Math.min(photo.image.width, 2000) }),
 	})),
 );
 ---
 
-<ul class="photo-grid">
+<ul class="photo-grid" style={`--row-base: ${rowHeight}px`}>
 	{
 		items.map((photo) => (
-			<li>
-				<a
-					href={photo.full.src}
-					data-lightbox
-					data-caption={photo.caption}
-					data-date={photo.date?.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}
-				>
-					<Image
-						src={photo.image}
-						widths={[300, 600]}
-						sizes="(max-width: 720px) 50vw, 300px"
-						alt={photo.caption || 'Photo'}
-						loading="lazy"
-					/>
-				</a>
+			<li style={`--r: ${photo.ratio}`}>
+				<figure>
+					<a
+						href={photo.full.src}
+						data-lightbox
+						data-caption={photo.caption}
+						data-date={photo.date?.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}
+					>
+						<Image
+							src={photo.image}
+							widths={[400, 800, 1200]}
+							sizes="(max-width: 720px) 50vw, 560px"
+							alt={photo.caption || 'Photo'}
+							loading="lazy"
+						/>
+					</a>
+					{captions && photo.caption && <figcaption class="meta">{photo.caption}</figcaption>}
+				</figure>
 			</li>
 		))
 	}
 </ul>
 
 <dialog class="lightbox" aria-label="Photo viewer">
-	<button class="close" aria-label="Close">&times;</button>
-	<button class="prev" aria-label="Previous photo">&#8249;</button>
 	<figure>
 		<img alt="" />
 		<figcaption></figcaption>
 	</figure>
-	<button class="next" aria-label="Next photo">&#8250;</button>
+	<button class="close" aria-label="Close">
+		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+	</button>
+	<button class="prev" aria-label="Previous photo">
+		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+	</button>
+	<button class="next" aria-label="Next photo">
+		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+	</button>
 </dialog>
 
 <script>
@@ -54,6 +70,8 @@ const items = await Promise.all(
 	if (dialog && links.length) {
 		const img = dialog.querySelector('img')!;
 		const caption = dialog.querySelector('figcaption')!;
+		const prev = dialog.querySelector<HTMLButtonElement>('.prev')!;
+		const next = dialog.querySelector<HTMLButtonElement>('.next')!;
 		let current = 0;
 		const show = (i: number) => {
 			current = (i + links.length) % links.length;
@@ -62,6 +80,8 @@ const items = await Promise.all(
 			img.alt = link.dataset.caption || 'Photo';
 			caption.textContent = [link.dataset.caption, link.dataset.date].filter(Boolean).join(' · ');
 		};
+		// Nothing to step through when there is only one photo.
+		prev.hidden = next.hidden = links.length < 2;
 		links.forEach((link, i) =>
 			link.addEventListener('click', (e) => {
 				e.preventDefault();
@@ -70,12 +90,13 @@ const items = await Promise.all(
 			}),
 		);
 		dialog.querySelector('.close')!.addEventListener('click', () => dialog.close());
-		dialog.querySelector('.prev')!.addEventListener('click', () => show(current - 1));
-		dialog.querySelector('.next')!.addEventListener('click', () => show(current + 1));
+		prev.addEventListener('click', () => show(current - 1));
+		next.addEventListener('click', () => show(current + 1));
 		dialog.addEventListener('click', (e) => {
 			if (e.target === dialog) dialog.close();
 		});
 		dialog.addEventListener('keydown', (e) => {
+			if (links.length < 2) return;
 			if (e.key === 'ArrowLeft') show(current - 1);
 			if (e.key === 'ArrowRight') show(current + 1);
 		});
@@ -84,86 +105,139 @@ const items = await Promise.all(
 
 <style>
 	.photo-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+		--row: var(--row-base);
+		display: flex;
+		flex-wrap: wrap;
 		gap: 0.75rem;
-		list-style: none;
 		margin: 0;
 		padding: 0;
+		list-style: none;
+	}
+	/* Each photo starts at the row height and widens to fill its row, up to a limit
+	   so a photo alone on the last row does not become enormous. */
+	.photo-grid li {
+		flex-grow: calc(var(--r) * 100);
+		flex-shrink: 1;
+		flex-basis: calc(var(--r) * var(--row));
+		max-width: calc(var(--r) * var(--row) * 2.2);
+		min-width: 0;
+	}
+	.photo-grid figure {
+		margin: 0;
 	}
 	.photo-grid a {
 		display: block;
-		aspect-ratio: 1;
+		aspect-ratio: var(--r);
 		overflow: hidden;
-		border-radius: 8px;
+		border-radius: 4px;
+		background: var(--surface);
 	}
 	.photo-grid img {
+		display: block;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		transition: transform 0.2s ease;
+		transition: transform 0.4s ease;
 	}
 	.photo-grid a:hover img {
-		transform: scale(1.03);
+		transform: scale(1.025);
+	}
+	.photo-grid figcaption {
+		margin-top: 0.5rem;
 	}
 	@media (max-width: 720px) {
 		.photo-grid {
-			grid-template-columns: repeat(2, 1fr);
+			--row: calc(var(--row-base) * 0.55);
 			gap: 0.5rem;
 		}
 	}
+
 	.lightbox {
 		width: 100vw;
 		height: 100vh;
+		height: 100dvh;
 		max-width: 100vw;
 		max-height: 100vh;
+		max-height: 100dvh;
 		margin: 0;
 		padding: 0;
 		border: none;
-		background: rgba(0, 0, 0, 0.92);
+		background: rgba(12, 14, 19, 0.96);
 		color: #fff;
 	}
 	.lightbox[open] {
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		animation: lightbox-in 0.2s ease;
+	}
+	@keyframes lightbox-in {
+		from {
+			opacity: 0;
+		}
 	}
 	.lightbox figure {
 		margin: 0;
 		text-align: center;
 	}
 	.lightbox img {
-		max-width: 90vw;
-		max-height: 85vh;
+		display: block;
+		max-width: 92vw;
+		max-height: 84vh;
+		margin-inline: auto;
 		object-fit: contain;
+		border-radius: 2px;
 	}
 	.lightbox figcaption {
-		margin-top: 0.5rem;
-		font-size: 0.95rem;
-		opacity: 0.85;
+		min-height: 1.5em;
+		margin-top: 0.9rem;
+		color: rgba(255, 255, 255, 0.72);
+		font-size: 0.875rem;
 	}
 	.lightbox button {
 		position: absolute;
-		background: none;
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
 		border: none;
+		border-radius: 50%;
+		background: rgba(255, 255, 255, 0.08);
 		color: #fff;
-		font-size: 2.5rem;
-		line-height: 1;
 		cursor: pointer;
-		padding: 0.5rem 1rem;
-		opacity: 0.8;
+		transition: background 0.15s ease;
+	}
+	.lightbox button[hidden] {
+		display: none;
 	}
 	.lightbox button:hover {
-		opacity: 1;
+		background: rgba(255, 255, 255, 0.18);
+	}
+	.lightbox button:focus-visible {
+		outline-color: #fff;
+	}
+	.lightbox svg {
+		width: 1.25rem;
+		height: 1.25rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.75;
+		stroke-linecap: round;
+		stroke-linejoin: round;
 	}
 	.lightbox .close {
-		top: 0.5rem;
-		right: 0.5rem;
+		top: 1rem;
+		right: 1rem;
 	}
 	.lightbox .prev {
-		left: 0.25rem;
+		top: 50%;
+		left: 1rem;
+		translate: 0 -50%;
 	}
 	.lightbox .next {
-		right: 0.25rem;
+		top: 50%;
+		right: 1rem;
+		translate: 0 -50%;
 	}
 </style>
