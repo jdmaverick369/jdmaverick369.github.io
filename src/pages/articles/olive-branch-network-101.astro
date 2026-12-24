@@ -84,17 +84,9 @@ footer{padding:30px 0 90px}#finish{margin:70px auto;max-width:680px}
 #holdings details{margin-top:16px;padding-bottom:0}
 #holdings .meta{margin:8px 0 18px}
 #holdings .meta button{background:none;color:inherit;border:0;text-decoration:underline;text-underline-offset:3px;font-size:inherit;padding:2px 0;margin:0 0 0 6px}
-.reward-share{display:flex;height:24px;margin:10px 0 12px}
-.reward-share i{flex:0 0 var(--share)}
-.to-user{background:#111}
-.to-nonprofit{background:repeating-linear-gradient(135deg,#eee 0 3px,#777 3px 5px)}
-.to-funds{background:#fff;box-shadow:inset 0 0 0 1px #111}
-.share-key{display:grid;gap:5px;margin:0 0 22px;padding:0;list-style:none;font:15px/1.5 system-ui,sans-serif}
-.share-key li{display:flex;align-items:center;gap:9px}
-.share-key i{width:16px;height:16px;flex:none}
-.share-key b{margin-left:auto}
+#pool{display:block}#pool article{max-width:680px;margin:auto}
 .intro-line{font-size:31px;line-height:1.15;letter-spacing:-.035em}
-.note,#protocol .note,#pool .meta{font:15px/1.55 system-ui,sans-serif}
+.note,#protocol .note{font:15px/1.55 system-ui,sans-serif}
 input[type=range]{height:26px}
 @media(max-width:480px){#diagram{padding:16px 10px}#diagram text{font-size:18px}#diagram text[y="249"]{font-size:16px}}
 #economy figure{position:relative;top:auto}
@@ -169,22 +161,7 @@ input[type=range]{height:26px}
 <p>Staking here means depositing OBN into a program on Base called a smart contract. Your choice of pool tells that program which nonprofit should receive a share of the rewards your deposit earns.</p>
 <aside role="note"><small>One wallet, two roles</small>When the nonprofit holds the seed position in its own wallet, it receives both the 88% staker share and the 10% nonprofit share. On your stake, it receives the 10% nonprofit share.</aside>
 <details><summary>What happens after 300 seeds?</summary><p>The 300 million OBN reserve allocation covers 300 standard seeds. Supporting more pools would require additional funding, which could come from the community. Pool admission still requires administrative approval. A seed can be moved through the administrative process if a wallet changes or a pool closes.</p></details>
-</article><figure><small>Each bar represents 100 OBN in gross rewards</small><h3>Who receives the rewards?</h3>
-<div class="row"><b>Your stake</b></div>
-<div class="reward-share" aria-hidden="true"><i class="to-user" style="--share:88%"></i><i class="to-nonprofit" style="--share:10%"></i><i class="to-funds" style="--share:2%"></i></div>
-<ul class="share-key">
-<li><i class="to-user"></i>You <b>88 OBN</b></li>
-<li><i class="to-nonprofit"></i>Nonprofit <b>10 OBN</b></li>
-<li><i class="to-funds"></i>Annual funds <b>2 OBN</b></li>
-</ul>
-<div class="row"><b>Nonprofit’s locked seed stake</b></div>
-<div class="reward-share" aria-hidden="true"><i class="to-nonprofit" style="--share:98%"></i><i class="to-funds" style="--share:2%"></i></div>
-<ul class="share-key">
-<li><i class="to-nonprofit"></i>Nonprofit (88 + 10) <b>98 OBN</b></li>
-<li><i class="to-funds"></i>Annual funds <b>2 OBN</b></li>
-</ul>
-<p class="meta">In both cases, 1 OBN goes to TheOffering and 1 OBN goes to ExtendOliveBranch.</p>
-</figure></section>
+</article></section>
 <section id="claim"><article><small>03 / Staking rewards</small><h2>What happens when I press claim?</h2>
 <p>For this example, I’ll use a stake of 1,000 OBN held for 365 days entirely within the 10% phase. That earns 100 OBN before the split. The rate describes rewards in OBN. The dollar value can rise or fall.</p>
 <p>Here’s Proof-of-Contribution in action. When you claim, the contract calculates what you’ve earned and mints 100 new OBN. Each share goes straight to its destination. Your original 1,000 OBN stays in the pool.</p>
