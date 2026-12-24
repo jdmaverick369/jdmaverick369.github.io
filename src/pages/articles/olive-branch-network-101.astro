@@ -219,15 +219,14 @@ input[type=range]{height:26px}
 <p>That’s why we use a shared administrative wallet called the <strong>Operator Safe</strong>. It takes two of three signers to approve an action.</p>
 <p>For upgrades, pool openings, wallet migrations and pool closures, the Safe publishes the proposed action on Base. A contract called the Timelock makes the Safe wait at least 24 hours before it can carry out the change. Anyone can review the proposal during that time.</p>
 <p>The Safe can also start the annual vote or fund the locked seed in an approved pool without that delay. Both actions still require two signatures.</p>
-<details><summary>What are the limits on upgrades?</summary><p>The 24-hour delay gives people time to review a change, but there’s no automatic public veto. The Safe also manages permissions. The governance and Olive Assembly contracts block their own upgrades during an active vote cycle.</p><p>Adding a future reward phase can go through the Timelock. Changing the existing ten-year schedule would require a software upgrade.</p></details>
+<details><summary>What are the limits on upgrades?</summary><p>The migration check uses the registered wallet address. Because it does not verify the origin of the stake, the same permissions could also move a supporter&#8217;s position.</p><p>The 24-hour delay gives people time to review a change, but there’s no automatic public veto. The Safe also manages permissions. The governance and Olive Assembly contracts block their own upgrades during an active vote cycle.</p><p>Adding a future reward phase can go through the Timelock. Changing the existing ten-year schedule would require a software upgrade.</p></details>
 </article><div class="supporting">
 <dl>
 <dt>Adding a nonprofit</dt><dd>Once a nonprofit is approved, the Safe can open its staking pool and register the wallet that will receive its share of rewards.</dd>
-<dt>Migrating a pool to a new wallet</dt><dd>If the nonprofit changes wallets, the Safe can update the pool’s payment address and move the locked seed to the new wallet. Supporters can keep their existing stakes in the same pool.<sup><a href="#seed-safeguard" aria-label="Read about the planned migration safeguard">*</a></sup></dd>
+<dt>Migrating a pool to a new wallet</dt><dd>If the nonprofit changes wallets, the Safe can update the pool’s payment address and move the locked seed to the new wallet. Supporters can keep their existing stakes in the same pool.</dd>
 <dt>Closing and removing a pool</dt><dd>If a nonprofit leaves, the Safe can stop new deposits. Supporters can still claim rewards and withdraw their OBN. The pool can only be removed once all stakes have been cleared.</dd>
 <dt>Upgrading the software</dt><dd>When we need to fix a bug or add a feature, the Safe can update the code behind an upgradeable contract while keeping its address the same.</dd>
 </dl>
-<p class="note" id="seed-safeguard">* The contract checks the pool’s registered wallet but can’t verify that the stake came from the seed reserve. Changing the registered wallet and then moving its stake could also move a supporter’s position. We plan to limit this process to verified nonprofit seeds.</p>
 </div></section>
 <section id="finish" class="text-section"><article><small>07 / Verifying Proof-of-Contribution</small><h2>What can you verify onchain?</h2>
 <p>The 100 OBN example was a simulation. Here’s a <a href="https://basescan.org/tx/0x27835c20a278e3289128f550e3601ed44b9a8ff756c8b68b191c1f659097c2e7">real claim on BaseScan</a>. All four transfers use the same OBN token.</p>
