@@ -10,6 +10,18 @@ const today = new Date();
 		<a href={GITHUB_URL} target="_blank" rel="noopener">GitHub</a>
 	</div>
 </footer>
+{
+	/* Cloudflare Web Analytics: cookie-less visit counts. The records are DNS only,
+	   so Cloudflare cannot add this itself. Left out of local development. */
+	import.meta.env.PROD && (
+		<script
+			is:inline
+			type="module"
+			src="https://static.cloudflareinsights.com/beacon.min.js"
+			data-cf-beacon='{"token": "12a106218bdf4c40b2d151be39d88af4"}'
+		/>
+	)
+}
 <style>
 	footer {
 		padding: 2em 1em 4em 1em;
