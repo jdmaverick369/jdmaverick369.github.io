@@ -93,7 +93,6 @@ footer{padding:30px 0 90px}#finish{margin:70px auto;max-width:680px}
 .share-key li{display:flex;align-items:center;gap:9px}
 .share-key i{width:16px;height:16px;flex:none}
 .share-key b{margin-left:auto}
-#pool .annual-example{border-top:1px solid #aaa;padding-top:22px;margin-top:22px}
 .intro-line{font-size:31px;line-height:1.15;letter-spacing:-.035em}
 .note,#protocol .note,#pool .meta{font:15px/1.55 system-ui,sans-serif}
 input[type=range]{height:26px}
@@ -185,10 +184,7 @@ input[type=range]{height:26px}
 <li><i class="to-funds"></i>Annual funds <b>2 OBN</b></li>
 </ul>
 <p class="meta">In both cases, 1 OBN goes to TheOffering and 1 OBN goes to ExtendOliveBranch.</p>
-<small class="annual-example">One year at a 10% gross reward rate</small>
-<label><input type="checkbox" id="seed" checked> Include the 1,000,000 OBN seed</label>
-<label for="support">Community stake <output id="supportVal"></output></label><input id="support" type="range" step="10000" min="0" max="1000000" value="100000">
-<div id="nonprofit"></div><figcaption>This example assumes all rewards are claimed. The slider changes only the supporters’ stake. The checkbox compares pools with and without a seed.</figcaption></figure></section>
+</figure></section>
 <section id="claim"><article><small>03 / Staking rewards</small><h2>What happens when I press claim?</h2>
 <p>For this example, I’ll use a stake of 1,000 OBN held for 365 days entirely within the 10% phase. That earns 100 OBN before the split. The rate describes rewards in OBN. The dollar value can rise or fall.</p>
 <p>Here’s Proof-of-Contribution in action. When you claim, the contract calculates what you’ve earned and mints 100 new OBN. Each share goes straight to its destination. Your original 1,000 OBN stays in the pool.</p>
@@ -439,9 +435,6 @@ if(!reduce){
 $('dots').innerHTML=Array.from({length:100},(_,i)=>'<i style="--i:'+i+'"></i>').join('')
 let stage=0
 function render(){
- const community=val('support'),seed=$('seed').checked?98000:0
- show('support',community)
- $('nonprofit').innerHTML=row('From seed',fmt(seed)+' OBN')+row('From supporters',fmt(community*.01)+' OBN')+row('Nonprofit receives',fmt(seed+community*.01)+' OBN')
  const stake=val('amount'),years=val('years')
  let gross=0
  for(let y=1;y<=years;y++)gross+=stake*rate(y)/100
