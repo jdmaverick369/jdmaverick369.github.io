@@ -48,7 +48,7 @@ svg{display:block;width:100%;overflow:visible}svg text{font:16px system-ui;fill:
 :focus-visible{outline:2px solid #777;outline-offset:3px}
 ::selection{color:white;background:#444}
 .paid i{animation:drop .55s backwards;animation-delay:calc(var(--i)*6ms)}@keyframes drop{from{transform:translateY(-20px);opacity:0}}
-footer{padding:30px 0 90px}#finish{border-bottom:0}
+footer{text-align:center;text-wrap:balance;line-height:1.85;border-top:1px solid #ccc;margin-top:0;padding:26px 0 54px}#finish{border-bottom:0}
 @media(max-width:820px){section{display:block;padding:48px 0}figure{position:relative;top:auto;margin-top:26px}nav{justify-content:flex-start}body{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .masthead{display:flex;align-items:center;justify-content:center;gap:min(1.5vw,19px)}
@@ -56,6 +56,7 @@ footer{padding:30px 0 90px}#finish{border-bottom:0}
 #protocol{padding:44px 0;border-top:1px solid #111}
 #protocol h2{text-wrap:initial}
 #protocol p{max-width:720px}
+#protocol .note{margin:16px auto 0;text-align:center;text-wrap:balance}
 #protocol svg{max-width:1040px;margin:30px auto}
 #protocol text{fill:#111;text-anchor:middle;font:15px system-ui}
 #protocol .title{font-weight:650;font-size:17px}
@@ -449,7 +450,7 @@ const narrowMap=matchMedia('(max-width:840px)')
 function drawProtocol(){
  const compact=narrowMap.matches
  const map=$('map')
- map.setAttribute('viewBox',compact?'0 0 380 1120':'0 0 1040 710')
+ map.setAttribute('viewBox',compact?'0 0 380 1120':'0 0 1040 730')
  const parts=['<defs><marker id="tip" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z"/></marker></defs>']
  function box(x,y,w,title,detail,link,core=false){
   parts.push(`<a href="#${link}" class="${core?'core':''}"><rect x="${x-w/2}" y="${y}" width="${w}" height="68" rx="6"/><text class="title" x="${x}" y="${y+28}">${title}</text><text x="${x}" y="${y+51}">${detail}</text></a>`)
@@ -504,12 +505,12 @@ function drawProtocol(){
   path('M190 952 V1008',true)
   box(190,1010,280,'Core contracts','Safe executes upgrade','trust')
  }else{
-  note(260,481,'Administrative upgrades')
-  box(130,501,222,'Operator Safe','2 of 3 signatures','trust')
-  path('M241 535 H277',true)
-  box(390,501,222,'Timelock','At least 24 hours','trust')
-  path('M390 569 V608',true)
-  box(390,610,222,'Core contracts','Safe executes upgrade','trust')
+  note(520,620,'Administrative upgrades')
+  box(200,642,236,'Operator Safe','2 of 3 signatures','trust')
+  path('M318 676 H400',true)
+  box(520,642,236,'Timelock','At least 24 hours','trust')
+  path('M638 676 H720',true)
+  box(840,642,236,'Core contracts','Safe executes upgrade','trust')
  }
  map.innerHTML=parts.join('')
 }
