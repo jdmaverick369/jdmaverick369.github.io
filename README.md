@@ -52,7 +52,7 @@ git push
 ## Make it yours
 
 - Name, description and GitHub link: `src/consts.ts`
-- Home page introduction (the two paragraphs at the top): `src/pages/index.astro`
+- Home page introduction (the line at the top): `src/pages/index.astro`
 - The line under a post's title, on the post and in lists: the post's `description`
 - About page: `src/pages/_about.astro` (hidden: the underscore keeps it off the site; rename it to `about.astro` and add the About link back in `src/components/Header.astro` to show it)
 - Colors: the two blocks at the top of `src/styles/global.css` (light, then dark; the site follows the visitor's device setting)
