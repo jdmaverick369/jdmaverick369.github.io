@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { articles } from '../articles';
 import PhotoGrid from '../components/PhotoGrid.astro';
 import PostPreview from '../components/PostPreview.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
@@ -37,6 +38,14 @@ const photos = allPhotos.slice(0, 6);
 			}
 		</div>
 		{posts.length ? posts.map((post) => <PostPreview post={post} />) : <p class="empty">No posts yet.</p>}
+	</section>
+
+	<section>
+		<div class="section-head">
+			<h2 class="eyebrow">Articles</h2>
+			<a class="more-link" href="/articles/">All articles &rarr;</a>
+		</div>
+		{articles.slice(0, 5).map(post => <PostPreview post={post} />)}
 	</section>
 
 	{

@@ -5,11 +5,13 @@ import { readingMinutes } from '../lib/reading-time';
 import FormattedDate from './FormattedDate.astro';
 
 interface Props {
-	post: CollectionEntry<'blog'>;
+	post: CollectionEntry<'blog'> | (typeof import('../articles').articles)[number];
 }
 
 const { post } = Astro.props;
-const href = `/blog/${post.id}/`;
+const article = 'minutes' in post;
+const href = `/${article ? 'articles' : 'blog'}/${post.id}/`;
+const minutes = article ? post.minutes : readingMinutes(post.body);
 ---
 
 <article class="post-preview">
@@ -18,7 +20,7 @@ const href = `/blog/${post.id}/`;
 	<p class="meta meta-row">
 		<span><FormattedDate date={post.data.pubDate} /></span>
 		<span aria-hidden="true">&middot;</span>
-		<span>{readingMinutes(post.body)} min read</span>
+		<span>{minutes} min read</span>
 	</p>
 </article>
 

@@ -1,0 +1,16 @@
+---
+import { articles } from '../../articles';
+import PostPreview from '../../components/PostPreview.astro';
+import { SITE_TITLE } from '../../consts';
+import Base from '../../layouts/Base.astro';
+---
+<Base title={`Articles | ${SITE_TITLE}`} description={`Articles by ${SITE_TITLE}.`}>
+  <h1>Articles</h1>
+  <section>
+    <div class="section-head"><h2 class="eyebrow">Interactive articles</h2></div>
+    {articles.map(post => <PostPreview post={post} />)}
+  </section>
+</Base>
+<style>
+  h1 { margin-bottom: clamp(2rem, 6vw, 3rem); }
+</style>
