@@ -148,9 +148,9 @@ nav span{font-variant-numeric:tabular-nums;color:#555}
 <p class="intro-line">Behind those few clicks is an entire economic system.</p>
 <p>To explain why I built it this way, I want to start with a question. What should a network reward people for doing?</p>
 <p>On Bitcoin, miners use computing power to compete for the right to add the next block of transactions. That’s <a href="https://developer.bitcoin.org/devguide/block_chain.html#proof-of-work">proof of work</a>. On Ethereum, validators put ETH at stake to propose and check blocks. That’s <a href="https://ethereum.org/developers/docs/consensus-mechanisms/pos/">proof of stake</a>. In both cases, participants can earn rewards for helping secure a blockchain.</p>
-<p>With Olive Branch, the network I want to help secure is a network of nonprofits. I built the protocol to give them a recurring source of support.</p>
+<p>With Olive Branch Network, the network I want to help secure is a network of nonprofits. I built the protocol to give them a recurring source of support.</p>
 <p>I call our minting mechanism <strong>Proof-of-Contribution</strong>. When you stake OBN in a nonprofit’s pool, you earn rewards over time. When you claim, the protocol creates new OBN for you and the nonprofit in the same transaction. Anyone can verify that contribution onchain.</p>
-<p>Olive Branch runs on Base. Staking OBN helps fund the nonprofit you choose. Base handles the transactions, and OBN stakers don’t validate its blocks.</p>
+<p>Olive Branch Network runs on Base. Staking OBN helps fund the nonprofit you choose. Base handles the transactions, and OBN stakers don’t validate its blocks.</p>
 <p>I want to walk you through that system.</p>
 </article>
 <figure class="dark" id="diagram"><small>Proof-of-Contribution · One claim</small>
@@ -266,7 +266,7 @@ nav span{font-variant-numeric:tabular-nums;color:#555}
 <h2>How the network fits together</h2>
 <p>This simplified map shows where deposits go, how the protocol issues OBN and who controls upgrades. Select any box to revisit that part of the article.</p>
 <div class="key"><span>OBN movement</span><span>Contract instructions and approvals</span></div>
-<svg id="map" role="group" aria-label="Olive Branch protocol flows"></svg>
+<svg id="map" role="group" aria-label="Olive Branch Network protocol flows"></svg>
 <p class="note">AnnualGovernance checks the stake and Olive Assembly registration of each voter at the same snapshot for both votes. Vote 1 selects one of the two paths out of TheOffering. Vote 2 chooses the recipient of the ExtendOliveBranch allocation. Later receipts wait for the next cycle.</p>
 <p class="note">The upgrade path applies to upgradeable contracts. The Operator Safe can start a voting cycle and seed an approved pool directly.</p>
 </div>
