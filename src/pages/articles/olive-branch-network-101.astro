@@ -48,7 +48,7 @@ svg{display:block;width:100%;overflow:visible}svg text{font:16px system-ui;fill:
 :focus-visible{outline:2px solid #777;outline-offset:3px}
 ::selection{color:white;background:#444}
 .paid i{animation:drop .55s backwards;animation-delay:calc(var(--i)*6ms)}@keyframes drop{from{transform:translateY(-20px);opacity:0}}
-footer{padding:30px 0 90px}#finish{margin:70px auto;max-width:680px}
+footer{padding:30px 0 90px}#finish{border-bottom:0}
 @media(max-width:820px){section{display:block;padding:48px 0}figure{position:relative;top:auto;margin-top:26px}nav{justify-content:flex-start}body{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .masthead{display:flex;align-items:center;justify-content:center;gap:min(1.5vw,19px)}
@@ -84,7 +84,14 @@ footer{padding:30px 0 90px}#finish{margin:70px auto;max-width:680px}
 #holdings details{margin-top:16px;padding-bottom:0}
 #holdings .meta{margin:8px 0 18px}
 #holdings .meta button{background:none;color:inherit;border:0;text-decoration:underline;text-underline-offset:3px;font-size:inherit;padding:2px 0;margin:0 0 0 6px}
-#pool,#trust{display:block}#pool article,#trust article{max-width:680px;margin:auto}
+
+.text-section .supporting>p:first-child{margin-top:0}
+.text-section .supporting>p:last-child{margin-bottom:0}
+#trust dl{margin:0}
+#trust dt{font:650 16px/1.45 system-ui,sans-serif}
+#trust dd{margin:5px 0 20px}
+#trust dd+dt{border-top:1px solid #ccc;padding-top:18px}
+@media(max-width:820px){.text-section .supporting{margin-top:22px}}
 .intro-line{font-size:31px;line-height:1.15;letter-spacing:-.035em}
 .note,#protocol .note{font:15px/1.55 system-ui,sans-serif}
 input[type=range]{height:26px}
@@ -154,14 +161,15 @@ input[type=range]{height:26px}
 <div id="launchPanel" hidden><h3>The original billion OBN</h3>
 <div id="allocation"></div><button id="reserve" aria-expanded="false">See the revised allocations ↓</button>
 <div hidden id="later"><p>After consolidation, we allocated 300 million OBN to the nonprofit seed reserve and kept 50 million OBN in the protocol reserve. Some seeds had already been funded.</p><p class="meta">Historical allocations. The unspent balance changes as pools open.</p></div></div></figure></section>
-<section id="pool"><article><small>02 / Nonprofit pools</small><h2>Who makes the first deposit?</h2>
+<section id="pool" class="text-section"><article><small>02 / Nonprofit pools</small><h2>Who makes the first deposit?</h2>
 <p>I wanted nonprofits to be able to earn rewards before the first supporter stakes in their pool.</p>
 <p>That’s the job of the seed reserve. Once a pool opens, the standard seed is one million OBN staked for the nonprofit.</p>
 <p><strong>The seed is locked.</strong> The nonprofit can claim its rewards, but it can’t withdraw the seed or increase its stake in its own pool, even by restaking those rewards. Supporters can still add their own stakes to the pool.</p>
+</article><div class="supporting">
 <p>Staking here means depositing OBN into a program on Base called a smart contract. Your choice of pool tells that program which nonprofit should receive a share of the rewards your deposit earns.</p>
 <aside role="note"><small>One wallet, two roles</small>When the nonprofit holds the seed position in its own wallet, it receives both the 88% staker share and the 10% nonprofit share. On your stake, it receives the 10% nonprofit share.</aside>
 <details><summary>What happens after 300 seeds?</summary><p>The 300 million OBN reserve allocation covers 300 standard seeds. Supporting more pools would require additional funding, which could come from the community. Pool admission still requires administrative approval. A seed can be moved through the administrative process if a wallet changes or a pool closes.</p></details>
-</article></section>
+</div></section>
 <section id="claim"><article><small>03 / Staking rewards</small><h2>What happens when I press claim?</h2>
 <p>For this example, I’ll use a stake of 1,000 OBN held for 365 days entirely within the 10% phase. That earns 100 OBN before the split. The rate describes rewards in OBN. The dollar value can rise or fall.</p>
 <p>Here’s Proof-of-Contribution in action. When you claim, the contract calculates what you’ve earned and mints 100 new OBN. Each share goes straight to its destination. Your original 1,000 OBN stays in the pool.</p>
@@ -206,21 +214,29 @@ input[type=range]{height:26px}
 <p>2. Which nonprofit wins?</p>
 <select id="winner" aria-label="Second result"><option>Nonprofit A</option><option>Nonprofit B</option></select><div id="result" aria-live="polite"></div>
 <figcaption>Each fund starts with 500 OBN in this example. A <a href="#claim">simulated claim</a> adds 1% of gross rewards to each fund. The menus let you explore community outcomes even if your wallet is ineligible.</figcaption></figure></section>
-<section id="trust"><article><small>06 / Authority</small><h2>Who can change the rules?</h2>
-<p>Before you stake OBN, I want you to understand which decisions belong to voters and which powers the operators retain.</p>
-<p>The annual ballot covers those two funding decisions. For changes to core software, the network uses a shared administrative wallet called the Operator Safe. Two of three signers must approve an action. For an upgrade, the Safe schedules the change publicly, waits at least 24 hours, then executes it.</p>
-<p>That delay gives people time to inspect a proposal. It gives them no automatic veto. The Safe also manages permissions and can start a vote or seed a pool directly, without that wait.</p>
-<p>If a nonprofit changes wallets, the Operator Safe can update its address and move its locked seed to the new wallet. Both actions require two signatures and a public 24-hour delay. The contract checks which wallet is registered to the nonprofit, but it doesn’t check how the stake originated. That means the same process could also move a supporter’s stake.<sup><a href="#seed-safeguard" aria-label="Read about the planned safeguard">*</a></sup></p>
-<p class="note" id="seed-safeguard">* In a future update, we aim to limit this process to verified nonprofit seed deposits so it can’t be used to move a supporter’s stake.</p>
-<details><summary>What else can change?</summary><p>The owner can append a future reward phase through the delay. The existing ten-year schedule would require a software upgrade to edit. The governance and Assembly contracts block their own upgrades during active cycles. Bugs, compromised signing keys and future changes remain risks.</p></details>
-</article></section>
-<div id="finish"><small>07 / Verifying Proof-of-Contribution</small><h2>What can you verify onchain?</h2>
+<section id="trust" class="text-section"><article><small>06 / Authority</small><h2>Who can change the rules?</h2>
+<p>Voters decide how to use the OBN in the two annual funds. I also wanted us to be able to bring new nonprofits onto the network, help them change wallets and fix software issues throughout the year.</p>
+<p>That’s why we use a shared administrative wallet called the <strong>Operator Safe</strong>. It takes two of three signers to approve an action.</p>
+<p>For upgrades, pool openings, wallet migrations and pool closures, the Safe publishes the proposed action on Base. A contract called the Timelock makes the Safe wait at least 24 hours before it can carry out the change. Anyone can review the proposal during that time.</p>
+<p>The Safe can also start the annual vote or fund the locked seed in an approved pool without that delay. Both actions still require two signatures.</p>
+<details><summary>What are the limits on upgrades?</summary><p>The 24-hour delay gives people time to review a change, but there’s no automatic public veto. The Safe also manages permissions. The governance and Olive Assembly contracts block their own upgrades during an active vote cycle.</p><p>Adding a future reward phase can go through the Timelock. Changing the existing ten-year schedule would require a software upgrade.</p></details>
+</article><div class="supporting">
+<dl>
+<dt>Adding a nonprofit</dt><dd>Once a nonprofit is approved, the Safe can open its staking pool and register the wallet that will receive its share of rewards.</dd>
+<dt>Migrating a pool to a new wallet</dt><dd>If the nonprofit changes wallets, the Safe can update the pool’s payment address and move the locked seed to the new wallet. Supporters can keep their existing stakes in the same pool.<sup><a href="#seed-safeguard" aria-label="Read about the planned migration safeguard">*</a></sup></dd>
+<dt>Closing and removing a pool</dt><dd>If a nonprofit leaves, the Safe can stop new deposits. Supporters can still claim rewards and withdraw their OBN. The pool can only be removed once all stakes have been cleared.</dd>
+<dt>Upgrading the software</dt><dd>When we need to fix a bug or add a feature, the Safe can update the code behind an upgradeable contract while keeping its address the same.</dd>
+</dl>
+<p class="note" id="seed-safeguard">* The contract checks the pool’s registered wallet but can’t verify that the stake came from the seed reserve. Changing the registered wallet and then moving its stake could also move a supporter’s position. We plan to limit this process to verified nonprofit seeds.</p>
+</div></section>
+<section id="finish" class="text-section"><article><small>07 / Verifying Proof-of-Contribution</small><h2>What can you verify onchain?</h2>
 <p>The 100 OBN example was a simulation. Here’s a <a href="https://basescan.org/tx/0x27835c20a278e3289128f550e3601ed44b9a8ff756c8b68b191c1f659097c2e7">real claim on BaseScan</a>. All four transfers use the same OBN token.</p>
+</article><div class="supporting">
 <p>Look for four OBN transfers from the zero address, which indicates newly minted OBN. The staker received about 3.247 OBN, the nonprofit received 0.369 OBN and each annual fund received 0.0369 OBN. A transaction that settles several pools can show multiple sets of transfers.</p>
 <p>The transaction shows how much OBN reached the nonprofit’s wallet. To learn how the organization used those funds, you’ll need its own reporting.</p>
 <p>What matters to me is that the contribution is part of how we issue new OBN. Every time you claim rewards from a nonprofit’s pool, you support that organization again.</p>
 
-</div>
+</div></section>
 <div id="protocol">
 <small>08 / Protocol map · Base</small>
 <h2>How the network fits together</h2>
